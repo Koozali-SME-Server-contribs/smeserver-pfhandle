@@ -1,0 +1,103 @@
+ <lexicon lang="en-us">
+  <entry>
+   <base>QMH_TITLE</base>
+   <trans>Postfix queue management</trans>
+  </entry>
+  <entry>
+   <base>OPERATION_STATUS_REPORT</base>
+   <trans>Operation status report</trans>
+  </entry>
+  <entry>
+   <base>QMH_DESC</base>
+   <trans>
+    <![CDATA[
+     <P>This panel uses <b>pfHandle</b> to manage the postfix message queues. Key
+     features are the ability to view and delete messages in the queues.
+     </P>
+     ]]>
+    </trans>
+  </entry>
+  <entry>
+   <base>TRY_SEND_QUEUE</base>
+   <trans>Force resending of the Postfix queue</trans>
+  </entry>
+  <entry>
+   <base>SEND_QUEUE_AT</base>
+   <trans>Resend Postfix queue at: </trans>
+  </entry>
+  <entry>
+   <base>LIST_QUEUE</base>
+   <trans>List message queues</trans>
+  </entry>
+  <entry>
+   <base>LIST_LOCAL_QUEUE</base>
+   <trans>List active message queue</trans>
+  </entry>
+  <entry>
+   <base>SHOWLISTQUEUES</base>
+   <trans>List all Postfix queues</trans>
+  </entry>
+  <entry>
+   <base>LIST_REMOTE_QUEUE</base>
+   <trans>List deferred message queue</trans>
+  </entry>
+  <entry>
+   <base>VIEW_TIME</base>
+   <trans>Postfix message queue, viewed at: </trans>
+  </entry>
+  <entry>
+   <base>LIST_LOCAL_QUEUE</base>
+   <trans>List Postfix active queue</trans>
+  </entry>
+  <entry>
+   <base>LIST_REMOTE_QUEUE</base>
+   <trans>List Postfix deferred queue</trans>
+  </entry>
+  <entry>
+   <base>RESEND_QUEUE</base>
+   <trans>Try to send queued messages now (postfix must be running)</trans>
+  </entry>
+  <entry>
+   <base>DELETE_MSG_TITLEB</base>
+   <trans>Queue management: delete Message</trans>
+  </entry>
+  <entry>
+   <base>DELETE_MESSAGE</base>
+   <trans>
+    Delete this message from the queue ? (Only the first 100 lines are listed)
+   </trans> 
+  </entry> 
+  <entry>
+   <base>DELETE</base>
+   <trans>Delete</trans>
+  </entry>
+  <entry>
+    <base>DELETED</base>
+    <trans>Message deleted</trans>
+  </entry>
+  <entry>
+    <base>RETURN_TO_QUEUE</base>
+    <trans>Return to queue</trans>
+  </entry>
+  <entry>
+   <base>SELECT_AN_ACTION</base>
+   <trans>Select an action</trans>
+  </entry>
+  <entry>
+   <base>PERFORM</base>
+   <trans>Perform</trans>
+  </entry>
+  <entry>
+  	<base>iFROM_QUEUE</base>
+	<trans>from message queue</trans>
+  </entry>
+    <entry>
+	<base>Administration</base>
+	<trans>Administration</trans>
+    </entry>
+  <entry>
+   <base>E-mail Warteschlange</base>
+   <trans>E-Mail queue management</trans>
+  </entry>
+
+ </lexicon>

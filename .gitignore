@@ -1,4 +1,5 @@
 *.rpm
 *.log
 *spec-20*
-*.xz
+*.tgz
+*.tar.xz

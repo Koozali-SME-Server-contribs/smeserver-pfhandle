@@ -1,55 +1,69 @@
 %define name smeserver-pfhandle
+Name: %{name}
 %define version 1.0
 %define release 1
-Summary: This is what smeserver-pfhandle does.
-Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
-Source: %{name}-%{version}.tar.gz
-License: GNU GPL version 2
-Group: SMEserver/addon
-BuildRoot: %{_tmppath}/%{name}-buildroot
-Prefix: %{_prefix}
-BuildArchitectures: noarch
+BuildArch:     noarch
+License:       GPL 
+Group:         Networking/Info
+Summary:       adds a panel for managing the Postfix queues using pfhandle
+BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
+Source: %{name}-%{version}.tar.xz
+
+Obsoletes:     qmHandle
+Obsoletes:     e-smith-qmail-view
+Obsoletes:     e-smith-qmHandle
+Obsoletes:     smeserver-saco-qmHandle
+Obsoletes:     smeserver-qmHandle
+Provides:      smeserver-pfhandle
+Requires:      smeserver-base
+Requires:      smeserver-lib
+Requires:      perl
+Requires:      pfHandle >= 1.1-6
+Requires:      smeserver-release >= 11
 BuildRequires: smeserver-devtools
-Requires: smeserver-release >= 11.0
+
 AutoReqProv: no
 
 %description
-Postfix mail queue manager
+A panel for managing the Postfix queues using pfhandle
+(http://launchpad.net/pfhandle)
 
 %changelog
-* Day MMMM DD YYYY <brianr@koozali.org> 1.0-1.sme
-- Initial code - create RPM [SME:99999]
+* Tue Nov 03 2025 Vasarhelyi Zsolt <brianr@koozali.org> 1.0-1.sme
+- Initial release [SME: 12853]
 
 %prep
+%setup
 
-%setup -q
+mkdir -p root/etc/e-smith/events/smeserver-pfhandle-update
 
 %build
 perl createlinks
 
 %install
 rm -rf $RPM_BUILD_ROOT
+
 (cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
-rm -f %{name}-%{version}-filelist
-/sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
-> %{name}-%{version}-filelist
-#echo "%doc COPYING"  >> %{name}-%{version}-filelist
-#--dir <dir> 'attr(755,user,grp)' \
-#--file <file> 'attr(755,root,root)' \
+rm -f e-smith-%{version}-filelist
+/sbin/e-smith/genfilelist $RPM_BUILD_ROOT > %{name}-%{version}-filelist
 
 %clean
-cd ..
-rm -rf %{name}-%{version}
+rm -rf $RPM_BUILD_ROOT
+
+%files -f %{name}-%{version}-filelist
+
+%defattr(-,root,root)
+%attr(4750 root admin) "/etc/e-smith/web/functions/qmh"
 
 %pre
 
+%post -p /bin/sh
+
+#/etc/e-smith/events/actions/navigation-conf >/dev/null 2>&1
+
 %preun
 
-%post
-
-%postun
-#uninstall
-%files -f %{name}-%{version}-filelist
-%defattr(-,root,root)
+%postun -p /bin/sh
+#/etc/e-smith/events/actions/navigation-conf >/dev/null 2>&1
