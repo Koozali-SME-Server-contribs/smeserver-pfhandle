@@ -1,7 +1,7 @@
 %define name smeserver-pfhandle
 Name: %{name}
-%define version 1.0
-%define release 1
+%define version 11.0
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 BuildArch:     noarch
@@ -31,7 +31,10 @@ A panel for managing the Postfix queues using pfhandle
 (http://launchpad.net/pfhandle)
 
 %changelog
-* Tue Nov 03 2025 Vasarhelyi Zsolt <brianr@koozali.org> 1.0-1.sme
+* Wed Nov 05 2025 Brian Read <brianr@koozali.org> 11.0-2.sme
+- Refactor filenames, routes etc to bring it into line with other modules, v11 to reflect SME11 [SME: 13274]
+
+* Mon Nov 03 2025 Vasarhelyi Zsolt <brianr@koozali.org> 1.0-1.sme
 - Initial release [SME: 12853]
 
 %prep
@@ -55,7 +58,7 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}-%{version}-filelist
 
 %defattr(-,root,root)
-%attr(4750 root admin) "/etc/e-smith/web/functions/qmh"
+%attr(4750 root admin) "/etc/e-smith/web/functions/pfhandle"
 
 %pre
 
