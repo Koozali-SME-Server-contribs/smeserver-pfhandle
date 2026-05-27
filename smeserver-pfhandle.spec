@@ -1,7 +1,7 @@
 %define name smeserver-pfhandle
 Name: %{name}
 %define version 11.0
-%define release 3
+%define release 4
 Version: %{version}
 Release: %{release}%{?dist}
 BuildArch:     noarch
@@ -31,6 +31,9 @@ A panel for managing the Postfix queues using pfhandle
 (http://launchpad.net/pfhandle)
 
 %changelog
+* Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0-4.sme
+- remove SM1 panel [SME: 13349]
+
 * Thu Nov 13 2025 Vasarhelyi Zsolt <zsoltv@koozali.org> 11.0-3.sme
 - Fix server-manager US locale [SME: 13274]
 

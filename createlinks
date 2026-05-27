@@ -6,13 +6,6 @@ use esmith::Build::CreateLinks  qw(:all);
 
 
 #--------------------------------------------------
-# functions for manager panel
-#--------------------------------------------------
-my $panel = "manager";
-
-panel_link("pfhandle", $panel);
-
-#--------------------------------------------------
 # actions for console-save event:
 #--------------------------------------------------
 
