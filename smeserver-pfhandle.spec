@@ -1,7 +1,7 @@
 %define name smeserver-pfhandle
 Name: %{name}
 %define version 11.0
-%define release 4
+%define release 5
 Version: %{version}
 Release: %{release}%{?dist}
 BuildArch:     noarch
@@ -31,7 +31,7 @@ A panel for managing the Postfix queues using pfhandle
 (http://launchpad.net/pfhandle)
 
 %changelog
-* Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0-4.sme
+* Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0-5.sme
 - remove SM1 panel [SME: 13349]
 
 * Thu Nov 13 2025 Vasarhelyi Zsolt <zsoltv@koozali.org> 11.0-3.sme
@@ -45,7 +45,6 @@ A panel for managing the Postfix queues using pfhandle
 
 %prep
 %setup
-
 mkdir -p root/etc/e-smith/events/smeserver-pfhandle-update
 
 %build
@@ -64,15 +63,11 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}-%{version}-filelist
 
 %defattr(-,root,root)
-%attr(4750 root admin) "/etc/e-smith/web/functions/pfhandle"
 
 %pre
 
 %post -p /bin/sh
 
-#/etc/e-smith/events/actions/navigation-conf >/dev/null 2>&1
-
 %preun
 
 %postun -p /bin/sh
-#/etc/e-smith/events/actions/navigation-conf >/dev/null 2>&1
