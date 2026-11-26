@@ -1,13 +1,13 @@
 %define name smeserver-pfhandle
 Name: %{name}
 %define version 11.0
-%define release 5
+%define release 6
 Version: %{version}
 Release: %{release}%{?dist}
 BuildArch:     noarch
 License:       GPL 
 Group:         Networking/Info
-Summary:       adds a panel for managing the Postfix queues using pfhandle
+Summary:       adds a panel for managing the PostAdd in po files queues using pfhandle
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 Source: %{name}-%{version}.tar.xz
 
@@ -22,15 +22,20 @@ Requires:      smeserver-lib
 Requires:      perl
 Requires:      pfHandle >= 1.1-6
 Requires:      smeserver-release >= 11
+
 BuildRequires: smeserver-devtools
+BuildRequires: gettext
 
 AutoReqProv: no
 
 %description
-A panel for managing the Postfix queues using pfhandle
+A panel for managing the PostAdd in po files queues using pfhandle
 (http://launchpad.net/pfhandle)
 
 %changelog
+* Thu Nov 26 2026 Brian Read <brianr@koozali.org> 11.0-6.sme
+- Add in po files [SME: 13867]
+
 * Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0-5.sme
 - remove SM1 panel [SME: 13349]
 
@@ -49,6 +54,25 @@ mkdir -p root/etc/e-smith/events/smeserver-pfhandle-update
 
 %build
 perl createlinks
+# And compile the po files for easy interpretation by I18N in server manager
+for potfile in root/usr/share/smanager/lib/SrvMngr/I18N/po/*/*.pot;
+do
+    #echo "potfile:"$potfile
+    moddir=$(dirname "$potfile")
+    module=$(basename "$potfile" .pot)
+	moduleLC=$(echo "$module" | tr 'A-Z' 'a-z')
+    #echo "moddir:"$moddir" module:"$module" moduleLC:"$moduleLC
+    for pofile in $moddir/*.po; do
+        [ -e "$pofile" ] || continue
+        echo "pofile:"${pofile}
+        lang=$(basename "$pofile" .po)
+        #echo "lang:"$lang
+        install -d "${moddir}/${lang}/LC_MESSAGES"
+        #mkdir -p "${moddir}/${lang}/LC_MESSAGES"
+        msgfmt --check -o "${moddir}/${lang}/LC_MESSAGES/${moduleLC}.mo" "$pofile"
+        echo "module:"$(find "${moddir}/${lang}" -name '*.mo')
+    done
+done
 
 %install
 rm -rf $RPM_BUILD_ROOT

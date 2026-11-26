@@ -19,3 +19,7 @@
 'pfh_RETURN_TO_QUEUE' => 'Return to Queue',
 'pfh_Administration' => 'Administration',
 'E-mail Warteschlange' => 'E-Mail queue management',
+# --- keys below auto-added by lex-to-po.pl: found via l()/maketext() in
+# controller/templates but missing from this file. Please verify wording. ---
+'Delete' => 'Delete',  # AUTO-ADDED, needs review -- found at pfhandle.html.ep:44
+'INVALID_REPORT_TYPE' => 'INVALID_REPORT_TYPE',  # AUTO-ADDED, needs review -- found at Pfhandle.pm:68

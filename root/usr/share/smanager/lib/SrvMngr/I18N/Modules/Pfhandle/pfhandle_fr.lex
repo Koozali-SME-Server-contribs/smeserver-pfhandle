@@ -1,6 +1,6 @@
 'pfh_TITLE' => 'Administration de file d\'attente',
 'pfh_OPERATION_STATUS_REPORT' => 'Rapport d\'état de l\'opération',
-'pfh_pfh_DESC' => 'Ce panel utilise <b>pfHandle</b> pour administrer la file d\'attente de Postfix. Les fonctionnalités principales sont de voir et d\'effacer des messages dans la file d\'attente. ',
+# ORPHANED (no longer in pfhandle_en.lex; kept for reference, commented out by lex-to-po.pl): 'pfh_pfh_DESC' => 'Ce panel utilise <b>pfHandle</b> pour administrer la file d\'attente de Postfix. Les fonctionnalités principales sont de voir et d\'effacer des messages dans la file d\'attente. ',
 'pfh_TRY_SEND_QUEUE' => 'Forcer le renvoi de la file d\'attente de postfix',
 'pfh_SEND_QUEUE_AT' => 'Renvoi la file d\'attente Postfix le : ',
 'pfh_LIST_QUEUE' => 'Message de la file d\'attente',
