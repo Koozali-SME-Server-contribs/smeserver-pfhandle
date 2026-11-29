@@ -7,7 +7,7 @@ Release: %{release}%{?dist}
 BuildArch:     noarch
 License:       GPL 
 Group:         Networking/Info
-Summary:       adds a panel for managing the PostAdd in po files queues using pfhandle
+Summary:       adds a panel for managing the Postfix queues using pfhandle
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 Source: %{name}-%{version}.tar.xz
 
@@ -29,7 +29,7 @@ BuildRequires: gettext
 AutoReqProv: no
 
 %description
-A panel for managing the PostAdd in po files queues using pfhandle
+A panel for managing the Postfix queues using pfhandle
 (http://launchpad.net/pfhandle)
 
 %changelog
@@ -54,25 +54,6 @@ mkdir -p root/etc/e-smith/events/smeserver-pfhandle-update
 
 %build
 perl createlinks
-# And compile the po files for easy interpretation by I18N in server manager
-for potfile in root/usr/share/smanager/lib/SrvMngr/I18N/po/*/*.pot;
-do
-    #echo "potfile:"$potfile
-    moddir=$(dirname "$potfile")
-    module=$(basename "$potfile" .pot)
-	moduleLC=$(echo "$module" | tr 'A-Z' 'a-z')
-    #echo "moddir:"$moddir" module:"$module" moduleLC:"$moduleLC
-    for pofile in $moddir/*.po; do
-        [ -e "$pofile" ] || continue
-        echo "pofile:"${pofile}
-        lang=$(basename "$pofile" .po)
-        #echo "lang:"$lang
-        install -d "${moddir}/${lang}/LC_MESSAGES"
-        #mkdir -p "${moddir}/${lang}/LC_MESSAGES"
-        msgfmt --check -o "${moddir}/${lang}/LC_MESSAGES/${moduleLC}.mo" "$pofile"
-        echo "module:"$(find "${moddir}/${lang}" -name '*.mo')
-    done
-done
 
 %install
 rm -rf $RPM_BUILD_ROOT
